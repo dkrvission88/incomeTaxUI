@@ -1,0 +1,25 @@
+.dashboard h1 {
+  margin-bottom: 30px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: linear-gradient(135deg, #00ffc3, #00bcd4);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  color: black;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px #00ffc3;
+}

@@ -1,0 +1,1053 @@
+              body {
+                margin: 0;
+                font-family: "Poppins", sans-serif;
+              }
+
+              .birthday-container {
+                height: 100vh;
+                /* background: radial-gradient(circle at top, #667eea, #2b1055); */
+                background: rgb(235, 184, 177);
+
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                position: relative;
+              }
+
+              /* Floating balloons */
+              .balloons span {
+                position: absolute;
+                font-size: 2.5rem;
+                animation: float 7s infinite ease-in-out;
+              }
+
+              .balloons span:nth-child(1) { left: 10%; animation-delay: 0s; }
+              .balloons span:nth-child(2) { left: 25%; animation-delay: 2s; }
+              .balloons span:nth-child(3) { left: 50%; animation-delay: 4s; }
+              .balloons span:nth-child(4) { left: 75%; animation-delay: 1s; }
+              .balloons span:nth-child(5) { left: 90%; animation-delay: 3s; font-size: 2rem; }
+              .balloons span:nth-child(6) { left: 60%; animation-delay: 5s; font-size: 2.2rem; }
+
+              @keyframes float {
+                0% { bottom: -60px; opacity: 0; transform: translateX(0); }
+                40% { opacity: 1; }
+                100% { bottom: 110%; opacity: 0; transform: translateX(40px); }
+              }
+
+              /* Sparkles */
+              .sparkles span {
+                position: absolute;
+                font-size: 1.5rem;
+                color: rgba(255, 255, 255, 0.7);
+                animation: twinkle 2s infinite ease-in-out;
+              }
+
+              .sparkles span:nth-child(1) { top: 20%; left: 15%; animation-delay: 0s; }
+              .sparkles span:nth-child(2) { top: 35%; left: 85%; animation-delay: 0.5s; }
+              .sparkles span:nth-child(3) { top: 70%; left: 25%; animation-delay: 1s; }
+              .sparkles span:nth-child(4) { top: 80%; left: 75%; animation-delay: 1.3s; }
+
+              @keyframes twinkle {
+                0%, 100% { opacity: 0.2; transform: scale(0.8); }
+                50% { opacity: 1; transform: scale(1.2); }
+              }
+
+              /* Card */
+              .card {
+                background: rgb(255, 197, 211,);
+                backdrop-filter: blur(18px);
+                padding: 25px 20px;
+                border-radius: 22px;
+                text-align: center;
+                width: 550px;
+                position: relative;
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+                animation: pop 1s ease-in-out;
+                overflow: hidden;
+              }
+
+              @keyframes pop {
+                0% { transform: scale(0.7) rotate(-3deg); opacity: 0; }
+                100% { transform: scale(1) rotate(0deg); opacity: 1; }
+              }
+
+              /* Glow border animation */
+              .card-glow {
+                position: absolute;
+                inset: -2px;
+                border-radius: 22px;
+                background: linear-gradient(120deg, #ff4d6d, #7f5af0, #00f5d4);
+                filter: blur(25px);
+                opacity: 0.25;
+                z-index: 0;
+                animation: glowMove 4s infinite linear;
+              }
+
+              @keyframes glowMove {
+                0% { transform: translateX(-40px); }
+                50% { transform: translateX(40px); }
+                100% { transform: translateX(-40px); }
+              }
+
+              .card * {
+                position: relative;
+                z-index: 2;
+              }
+
+              /* Avatar bounce */
+              .avatar {
+                width: 120px;
+                height: 120px;
+                border-radius: 50%;
+                border: 4px solid rgba(255, 255, 255, 0.6);
+                margin-bottom: 15px;
+                animation: avatarBounce 2s infinite ease-in-out;
+              }
+
+              @keyframes avatarBounce {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-10px); }
+              }
+
+              /* Title glowing */
+              .title {
+                color:  rgb(247, 97, 237);
+                font-size: 2.8rem;
+                margin: 5px 0;
+                font-family: 'Pacifico', cursive;
+                animation: glow 1.5s infinite alternate;
+              }
+
+              @keyframes glow {
+                from { text-shadow: 0 0 5px #ff4d6d; }
+                to { text-shadow: 0 0 20px #7f5af0; }
+              }
+
+              .name {
+                margin: 5px 0;
+                font-family: "Brush Script MT", "Lucida Handwriting", cursive;
+                font-size: 1.4rem;
+                font-weight: 700;
+                color: #cc923b;
+                /* text:"Italianno"; */
+              }
+
+              .role {
+                color: rgba(116, 180, 150, 0.75);
+                font-size: 0.95rem;
+                font-weight: 600;
+              }
+
+              .message {
+                margin: 15px 0;
+                font-size: 0.95rem;
+                color: rgba(65, 192, 199, 0.85);
+                line-height: 1.4;
+                font-weight: 500;
+              }
+
+              /* Typing effect */
+              /* .typing {
+                width: 100%;
+                overflow: hidden;
+                white-space: nowrap;
+                border-right: 2px solid rgba(255, 255, 255, 0.8);
+                animation: typing 3s steps(45, end) forwards, blink 0.8s infinite;
+              }
+
+              @keyframes typing {
+                from { width: 0; }
+                to { width: 100%; }
+              }
+
+              @keyframes blink {
+                50% { border-color: transparent; }
+              } */
+
+              .typing {
+  width: fit-content;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-family: "Poppins", cursive;
+  color: #fff;
+
+  /* 3D depth */
+  text-shadow:
+    /* 2px 2px 0 #ff4ecd, */
+    /* 4px 4px 0 #ffb703, */
+    6px 6px 10px rgba(0, 0, 0, 0.4);
+
+  border-right: 3px solid #fff;
+
+  animation:
+    typing 3.5s steps(40, end) forwards,
+    blink 0.8s infinite,
+    rainbow 4s linear infinite,
+    dance 1.6s ease-in-out infinite;
+}
+
+/* typing effect */
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* cursor blink */
+@keyframes blink {
+  0%, 50%, 100% {
+    border-color: transparent;
+  }
+  25%, 75% {
+    border-color: #fff;
+  }
+}
+
+/* color dance */
+@keyframes rainbow {
+  0%   { color: #ff4ecd; }
+  25%  { color: #4d96ff; }
+  50%  { color: #6bff95; }
+  75%  { color: #ffd93d; }
+  100% { color: #ff4ecd; }
+  100% { color: green; }
+}
+
+/* text dancing + 3D bounce */
+@keyframes dance {
+  0% {
+    transform: translateY(0) rotateX(0deg);
+  }
+  25% {
+    transform: translateY(-6px) rotateX(12deg);
+  }
+  50% {
+    transform: translateY(0) rotateX(0deg);
+  }
+  75% {
+    transform: translateY(6px) rotateX(-12deg);
+  }
+  100% {
+    transform: translateY(0) rotateX(0deg);
+  }
+}
+
+
+              /* Button */
+              .celebrate-btn {
+                background: linear-gradient(135deg, #ff4d6d, #7f5af0);
+                border: none;
+                color: white;
+                padding: 12px 25px;
+                border-radius: 35px;
+                cursor: pointer;
+                font-size: 1rem;
+                font-weight: 600;
+                transition: transform 0.3s, box-shadow 0.3s;
+                box-shadow: 0 10px 25px rgba(127, 90, 240, 0.35);
+              }
+
+              .celebrate-btn:hover {
+                transform: scale(1.12);
+                box-shadow: 0 12px 35px rgba(255, 77, 109, 0.45);
+              }
+
+              .celebrate-btn:active {
+                transform: scale(0.95);
+              }
+
+              /* Confetti */
+              .confetti-wrapper {
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                overflow: hidden;
+              }
+
+              .confetti {
+                position: absolute;
+                width: 8px;
+                height: 14px;
+                background: rgba(255, 255, 255, 0.9);
+                top: -10px;
+                left: calc(100% * var(--i));
+                animation: confettiFall 2.5s linear infinite;
+              }
+
+              .confetti:nth-child(n) {
+                left: calc(100% * (random()));
+              }
+
+              @keyframes confettiFall {
+                0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+                100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+              }
+
+
+
+
+
+              .top-header{
+                position: absolute;
+                top: 30px;
+                text-align: center;
+                color: rgb(122, 38, 117);
+                width: 100%;
+              }
+
+              .wishall-btn{
+                margin-top: 12px;
+                background: #ffd60a;
+                color: #000;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 999px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: 0.3s;
+              }
+
+              .wishall-btn:hover{
+                transform: scale(1.08);
+              }
+
+              .cards-grid{
+                display: flex;
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-items: center;
+                padding-top: 90px;
+              }
+
+              .no-birthday{
+                text-align: center;
+                color: white;
+                background: rgba(255,255,255,0.12);
+                padding: 35px;
+                border-radius: 20px;
+                backdrop-filter: blur(12px);
+              }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              .auto-wish {
+                margin-top: 8px;
+                color: rgba(55, 20, 112, 0.9);
+                font-size: 16px;
+                font-weight: 600;
+                animation: wishFade 1s ease-in-out;
+              }
+
+              @keyframes wishFade {
+                0% { opacity: 0; transform: translateY(10px); }
+                100% { opacity: 1; transform: translateY(0px); }
+              }
+
+              /* ✅ Floating Emoji Layer (Infinite) */
+              .float-layer {
+                position: absolute;
+                inset: 0;
+                overflow: hidden;
+                pointer-events: none;
+              }
+
+              .float-item {
+                position: absolute;
+                font-size: 24px;
+                top: 110%;
+                left: calc(100% * var(--x));
+                animation: floatUp linear infinite;
+              }
+
+              /* Random positions & speeds */
+              .float-item:nth-child(1)  { left: 5%;  animation-duration: 10s; }
+              .float-item:nth-child(2)  { left: 15%; animation-duration: 12s; }
+              .float-item:nth-child(3)  { left: 25%; animation-duration: 9s; }
+              .float-item:nth-child(4)  { left: 35%; animation-duration: 11s; }
+              .float-item:nth-child(5)  { left: 45%; animation-duration: 13s; }
+              .float-item:nth-child(6)  { left: 55%; animation-duration: 8s; }
+              .float-item:nth-child(7)  { left: 65%; animation-duration: 10s; }
+              .float-item:nth-child(8)  { left: 75%; animation-duration: 14s; }
+              .float-item:nth-child(9)  { left: 85%; animation-duration: 9s; }
+              .float-item:nth-child(10) { left: 95%; animation-duration: 12s; }
+
+              .float-item:nth-child(11) { left: 12%; animation-duration: 11s; }
+              .float-item:nth-child(12) { left: 22%; animation-duration: 15s; }
+              .float-item:nth-child(13) { left: 32%; animation-duration: 9s; }
+              .float-item:nth-child(14) { left: 42%; animation-duration: 10s; }
+              .float-item:nth-child(15) { left: 52%; animation-duration: 13s; }
+              .float-item:nth-child(16) { left: 62%; animation-duration: 8s; }
+              .float-item:nth-child(17) { left: 72%; animation-duration: 12s; }
+              .float-item:nth-child(18) { left: 82%; animation-duration: 14s; }
+              .float-item:nth-child(19) { left: 92%; animation-duration: 9s; }
+              .float-item:nth-child(20) { left: 2%;  animation-duration: 10s; }
+
+              .float-item:nth-child(21) { left: 18%; animation-duration: 12s; }
+              .float-item:nth-child(22) { left: 28%; animation-duration: 9s; }
+              .float-item:nth-child(23) { left: 38%; animation-duration: 11s; }
+              .float-item:nth-child(24) { left: 48%; animation-duration: 13s; }
+              .float-item:nth-child(25) { left: 58%; animation-duration: 8s; }
+              .float-item:nth-child(26) { left: 68%; animation-duration: 10s; }
+              .float-item:nth-child(27) { left: 78%; animation-duration: 14s; }
+              .float-item:nth-child(28) { left: 88%; animation-duration: 9s; }
+              .float-item:nth-child(29) { left: 98%; animation-duration: 12s; }
+              .float-item:nth-child(30) { left: 8%;  animation-duration: 15s; }
+
+              @keyframes floatUp {
+                0% {
+                  transform: translateY(0px) rotate(0deg);
+                  opacity: 0;
+                }
+                20% {
+                  opacity: 1;
+                }
+                100% {
+                  transform: translateY(-130vh) rotate(360deg);
+                  opacity: 0;
+                }
+              }
+
+
+              /* ✅ FULL JHARI / BATAKHA FIREWORKS (LEFT + RIGHT) */
+              .firework {
+                position: absolute;
+                bottom: 0;
+                width: 110px;
+                height: 260px;
+                pointer-events: none;
+                z-index: 1;
+                opacity: 0.95;
+                filter: drop-shadow(0px 0px 18px rgba(255, 255, 255, 0.25));
+              }
+
+              .firework-left {
+                left: 45px;
+              }
+
+              .firework-right {
+                right: 45px;
+                transform: scaleX(-1);
+              }
+
+              /* Firework pipe base */
+              .firework::before {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 34px;
+                height: 70px;
+                border-radius: 16px;
+                background: rgba(255, 255, 255, 0.12);
+                border: 1px solid rgba(255, 255, 255, 0.22);
+                backdrop-filter: blur(10px);
+              }
+
+              /* Fire sparks */
+              .firework::after {
+                content: "";
+                position: absolute;
+                bottom: 65px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 10px;
+                height: 10px;
+                border-radius: 999px;
+                opacity: 0.9;
+
+                /* Multiple spark lines using box-shadow */
+                box-shadow:
+                  0px 0px 0px rgba(255, 215, 0, 1),
+                  -14px -20px 0px rgba(255, 77, 109, 0.9),
+                  14px -25px 0px rgba(127, 90, 240, 0.9),
+                  -22px -45px 0px rgba(0, 245, 212, 0.9),
+                  22px -55px 0px rgba(255, 255, 255, 0.85),
+                  -10px -75px 0px rgba(255, 215, 0, 0.95),
+                  12px -90px 0px rgba(255, 77, 109, 0.85),
+                  -28px -110px 0px rgba(127, 90, 240, 0.85),
+                  28px -125px 0px rgba(0, 245, 212, 0.85);
+
+                animation: jhariSpray 1.2s infinite ease-in-out;
+              }
+
+              /* Spray motion */
+              @keyframes jhariSpray {
+                0% {
+                  transform: translateX(-50%) translateY(0px) scale(0.8);
+                  opacity: 0.2;
+                  filter: blur(0px);
+                }
+                40% {
+                  opacity: 1;
+                }
+                70% {
+                  transform: translateX(-50%) translateY(-35px) scale(1.05);
+                  filter: blur(0.2px);
+                }
+                100% {
+                  transform: translateX(-50%) translateY(-65px) scale(0.9);
+                  opacity: 0.15;
+                  filter: blur(0.6px);
+                }
+              }
+
+              /* ✅ Extra sparkle particles for heavy jhari feel */
+              .firework .spark {
+                position: absolute;
+              }
+
+              /* For safety on small screens */
+              @media (max-width: 680px) {
+                .firework-left {
+                  left: 10px;
+                  transform: scale(0.8);
+                }
+                .firework-right {
+                  right: 10px;
+                  transform: scaleX(-1) scale(0.8);
+                }
+              }
+
+
+
+
+              .cards-wrapper{
+                width: 100%;
+                padding-top: 120px;
+              }
+
+              .section-title{
+                width: 100%;
+                text-align: center;
+                color: white;
+                font-size: 22px;
+                font-weight: 800;
+                margin: 58px 0 5px;
+                text-shadow: 0 0 18px rgba(125, 7, 64, 0.15);
+              }
+
+              .auto-wish-2{
+                margin-top: 4px;
+                opacity: 0.9;
+              }
+
+
+
+
+              .single-card-wrapper{
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding-top: 90px;
+              }
+
+              .counter-text{
+                font-size: 13px;
+                opacity: 0.7;
+                margin-top: 6px;
+              }
+
+              /* ✅ Slide Animation */
+              .slide-card{
+                animation: cardSlideIn 0.8s ease forwards;
+              }
+
+              @keyframes cardSlideIn {
+                0%{
+                  opacity: 0;
+                  transform: translateY(40px) scale(0.92);
+                }
+                60%{
+                  opacity: 1;
+                  transform: translateY(-6px) scale(1.02);
+                }
+                100%{
+                  opacity: 1;
+                  transform: translateY(0px) scale(1);
+                }
+              }
+
+
+
+              .card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 🌸 Common flower style */
+.corner-flower {
+  position: absolute;
+  font-size: 2.2rem;
+  animation: floatFlower 3s ease-in-out infinite;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* 🌼 Positioning */
+.top-left {
+  top: 10px;
+  left: 10px;
+}
+
+.top-right {
+  top: 10px;
+  right: 10px;
+}
+
+.bottom-left {
+  bottom: 10px;
+  left: 10px;
+}
+
+.bottom-right {
+  bottom: 10px;
+  right: 10px;
+}
+
+/* ✨ Soft floating animation */
+@keyframes floatFlower {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.15) rotate(8deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+
+
+
+/* 🌸 Flower Blast */
+.flower-blast {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 999;
+}
+
+.flower {
+  position: absolute;
+  bottom: -40px;
+  font-size: 2rem;
+  animation: flower-fly 2.5s ease-out forwards;
+}
+
+/* Random spread */
+.flower:nth-child(odd) {
+  left: 30%;
+  animation-duration: 2.2s;
+}
+.flower:nth-child(even) {
+  left: 60%;
+  animation-duration: 2.8s;
+}
+.flower:nth-child(3n) {
+  left: 10%;
+}
+.flower:nth-child(4n) {
+  left: 80%;
+}
+
+@keyframes flower-fly {
+  0% {
+    transform: translateY(0) scale(0.5) rotate(0deg);
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.2) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+
+
+
+
+.cards-3d-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  perspective: 1500px;
+  padding-top: 20px;
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  animation: card3dIn 1s ease forwards;
+  transition: transform 0.8s ease, box-shadow 0.8s ease;
+}
+
+.card-3d:hover {
+  transform: rotateY(12deg) rotateX(8deg) scale(1.06);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes card3dIn {
+  0% {
+    opacity: 0;
+    transform: rotateY(-25deg) translateY(50px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0deg) translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .cards-3d-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+/* fest quets */
+
+.birthday-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg,#2b1055,#7597de);
+  color: white;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ================= GRID ================= */
+.cards-3d-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 20px;
+  padding-top: 0px;
+  perspective: 1500px;
+}
+
+.card {
+  background: rgba(255,255,255,0.12);
+  border-radius: 24px;
+  padding: 28px;
+  text-align: center;
+  position: relative;
+  backdrop-filter: blur(14px);
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  animation: cardIn 1s ease forwards;
+  transition: transform .5s, box-shadow .5s;
+}
+
+.card-3d:hover {
+  transform: rotateY(10deg) rotateX(6deg) scale(1.05);
+  box-shadow: 0 40px 90px rgba(0,0,0,.45);
+}
+
+@keyframes cardIn {
+  from { opacity:0; transform: rotateY(-30deg) translateY(60px); }
+  to { opacity:1; transform: rotateY(0) translateY(0); }
+}
+
+/* ================= HOLY ================= */
+.holy-wrapper {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding-top:160px;
+}
+
+.holy-card { width:520px; }
+
+.holy-title {
+  font-size:2.6rem;
+  font-family:cursive;
+  color:#ffd166;
+}
+
+.holy-subtitle { margin-bottom:20px; opacity:.85; }
+
+.holy-quote {
+  font-style:italic;
+  font-size:1.1rem;
+  line-height:1.6;
+}
+
+.holy-author { margin-top:12px; opacity:.8; }
+
+/* ================= TEXT ================= */
+.title { font-size:2rem; color:#ffccff; }
+.name { font-size:1.2rem; color:#ffd166; }
+.role { opacity:.85; }
+.message { margin:14px 0; }
+
+/* ================= BUTTON ================= */
+.celebrate-btn {
+  border:none;
+  padding:10px 22px;
+  border-radius:999px;
+  background:linear-gradient(135deg,#ff4d6d,#7f5af0);
+  color:white;
+  cursor:pointer;
+}
+
+/* ================= CONFETTI + FLOWERS ================= */
+.confetti-wrapper, .flower-blast {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+
+.confetti {
+  position:absolute;
+  width:8px;
+  height:14px;
+  background:white;
+  top:-10px;
+  left:50%;
+  animation:fall 2.5s linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(720deg); opacity:0; }
+}
+
+.flower {
+  position:absolute;
+  bottom:-40px;
+  font-size:2rem;
+  animation:flowerFly 2.5s ease-out forwards;
+}
+
+@keyframes flowerFly {
+  to { transform: translateY(-110vh) rotate(360deg); opacity:0; }
+}
+
+/* ================= HEADER ================= */
+.top-header {
+  position:absolute;
+  top:30px;
+  width:100%;
+  text-align:center;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+  .cards-3d-grid { grid-template-columns:1fr; }
+}
+
+
+
+
+
+/* individual screen */
+
+.full-screen {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #2b1055, #000);
+  color: white;
+}
+
+.screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  perspective: 1600px;
+}
+
+.screen-title {
+  margin-bottom: 40px;
+  font-size: 2.8rem;
+}
+
+/* BIG CENTER CARD */
+.big-card {
+  width: 80%;
+  max-width: 900px;
+  padding: 60px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(20px);
+  text-align: center;
+}
+
+/* FESTIVAL */
+.festival-title {
+  font-size: 3.5rem;
+  font-family: "Pacifico", cursive;
+}
+
+.festival-subtitle {
+  font-size: 1.4rem;
+  opacity: 0.85;
+  margin-top: 20px;
+}
+
+/* QUOTE */
+.quote-text {
+  font-size: 2.2rem;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.quote-author {
+  margin-top: 25px;
+  font-size: 1.2rem;
+  opacity: 0.8;
+}
+
+/* 3D */
+.card-3d {
+  transform-style: preserve-3d;
+  animation: floatIn 1.2s ease forwards;
+}
+
+@keyframes floatIn {
+  from { opacity: 0; transform: rotateY(-30deg) translateY(80px); }
+  to { opacity: 1; transform: rotateY(0) translateY(0); }
+}
+
+/* 4corner flower */
+/* 🌸 CARD CORNER FLOWERS */
+.corner-flower {
+  position: absolute;
+  font-size: 1.8rem;
+  z-index: 5;
+  pointer-events: none;
+  animation: flowerFloat 3s ease-in-out infinite;
+  opacity: 0.95;
+}
+
+/* Positioning */
+.top-left {
+  top: 10px;
+  left: 12px;
+}
+
+.top-right {
+  top: 10px;
+  right: 12px;
+}
+
+.bottom-left {
+  bottom: 10px;
+  left: 12px;
+}
+
+.bottom-right {
+  bottom: 10px;
+  right: 12px;
+}
+
+/* 🌼 Gentle floating animation */
+@keyframes flowerFloat {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.15) rotate(8deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+
+
+
+.rain-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+.rain-item {
+  position: absolute;
+  bottom: -60px;
+  font-size: 2rem;
+  animation: floatUp linear infinite;
+  opacity: 0.9;
+}
+
+.flower-rain {
+  animation-duration: calc(8s + (var(--i, 1) * 2s));
+}
+.balloon-rain {
+  font-size: 2.5rem;
+  animation-duration: calc(10s + (var(--i, 1) * 3s));
+}
+.rain-item:nth-child(1)  { left: 5%;  animation-delay: 0s; }
+.rain-item:nth-child(2)  { left: 15%; animation-delay: 2s; }
+.rain-item:nth-child(3)  { left: 25%; animation-delay: 4s; }
+.rain-item:nth-child(4)  { left: 35%; animation-delay: 1s; }
+.rain-item:nth-child(5)  { left: 45%; animation-delay: 3s; }
+.rain-item:nth-child(6)  { left: 55%; animation-delay: 5s; }
+.rain-item:nth-child(7)  { left: 65%; animation-delay: 2s; }
+.rain-item:nth-child(8)  { left: 75%; animation-delay: 4s; }
+.rain-item:nth-child(9)  { left: 85%; animation-delay: 1s; }
+.rain-item:nth-child(10) { left: 95%; animation-delay: 3s; }
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-130vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+
+
+
+
+
+
+
+

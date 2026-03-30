@@ -1,0 +1,26 @@
+.form-container {
+  max-width: 500px;
+  margin: auto;
+  background: #111827;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(0,255,200,0.2);
+}
+
+.form-container input {
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+}
+
+.form-container button {
+  width: 100%;
+  padding: 12px;
+  background: #00ffc3;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+}

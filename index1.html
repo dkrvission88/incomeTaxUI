@@ -1,0 +1,286 @@
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Company Birthday Celebration - Enhanced Display </title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=Inter:wght@400;600;800&amp;family=Pacifico&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#FF3399",
+                        "background-light": "#fef2f2",
+                        "background-dark": "#1a0624",
+                        secondary: "#FFD700",
+                        accent: "#8A2BE2",
+                    },
+                    fontFamily: {
+                        display: ["Bungee", "cursive"],
+                        handwriting: ["Pacifico", "cursive"],
+                        sans: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1rem",
+                    },
+                },
+            },
+        };
+    </script>
+<style type="text/tailwindcss">
+        :root {
+            --primary-pink: #FF3399;
+            --carnival-gold: #FFD700;
+            --deep-purple: #4b0082;
+        }
+        .festive-bg {
+            background: radial-gradient(circle at 20% 30%, rgba(255, 20, 147, 0.4) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(138, 43, 226, 0.4) 0%, transparent 50%),
+                        linear-gradient(135deg, #4b0082 0%, #800080 30%, #ff1493 70%, #ff69b4 100%);
+        }
+        .bunting-triangle {
+            clip-path: polygon(50% 100%, 0 0, 100% 0);
+        }
+        .shimmer {
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+        }
+        @keyframes shimmer {
+            from { background-position: -200% 0; }
+            to { background-position: 200% 0; }
+        }
+        .float {
+            animation: floating 4s ease-in-out infinite;
+        }
+        .float-delayed {
+            animation: floating 5s ease-in-out infinite 1s;
+        }
+        .float-fast {
+            animation: floating 3s ease-in-out infinite 0.5s;
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(5deg); }
+        }
+        .bokeh {
+            filter: blur(40px);
+            border-radius: 50%;
+            position: absolute;
+            z-index: 1;
+        }
+        .stars-pattern {
+            background-image: radial-gradient(white 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .confetti-trail {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: draw 10s linear infinite;
+        }
+        @keyframes draw {
+            to { stroke-dashoffset: 0; }
+        }
+        .dizzle-dangler {
+            transform-origin: top center;
+            animation: swing 4s ease-in-out infinite;
+        }
+        @keyframes swing {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen overflow-hidden transition-colors duration-300 font-sans">
+<div class="fixed inset-0 festive-bg z-0">
+<div class="absolute inset-0 stars-pattern opacity-10"></div>
+<div class="absolute inset-0 opacity-40 mix-blend-screen overflow-hidden">
+<img alt="Festive lights and sparkles" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHhiL6v5maG54yz8cqxTppblTPDwy2uHdlTEwL93HIhf6mzzQgTtGEukP64lKjYksFzCQxFbY0N94gXtxYPgUkK1W2vE5Nb3vmn0zXExbWg7PSkzYXWLzuyzzDOLZl6ccb43QMjC3AQ-CtQEoszW7LS7A2w8coQc1BpeU1I7Yhnn6zxsQODzbOCrel14H5c95q_Vi_xeESqeL5RxFT5MJeSATiygPu_lFhTghrFBeWIREHpUWPi-CXD45SvIIZyPCKz7GDqydI_8Q"/>
+</div>
+<div class="bokeh w-64 h-64 bg-yellow-400 opacity-20 top-[10%] left-[15%]"></div>
+<div class="bokeh w-96 h-96 bg-purple-500 opacity-20 bottom-[10%] right-[10%]"></div>
+<div class="bokeh w-48 h-48 bg-pink-400 opacity-20 top-[40%] right-[30%]"></div>
+<div class="absolute top-0 left-0 w-full flex justify-center px-4 pt-0 z-20">
+<div class="flex space-x-0.5">
+<div class="bunting-triangle w-10 h-14 bg-red-500 shadow-md"></div>
+<div class="bunting-triangle w-10 h-14 bg-yellow-400 shadow-md"></div>
+<div class="bunting-triangle w-10 h-14 bg-green-500 shadow-md"></div>
+<div class="bunting-triangle w-10 h-14 bg-blue-500 shadow-md"></div>
+<div class="bunting-triangle w-10 h-14 bg-purple-500 shadow-md"></div>
+<div class="bunting-triangle w-10 h-14 bg-pink-500 shadow-md"></div>
+<div class="bunting-triangle w-10 h-14 bg-orange-500 shadow-md"></div>
+<div class="bunting-triangle w-10 h-14 bg-red-500 shadow-md"></div>
+<div class="bunting-triangle w-10 h-14 bg-yellow-400 shadow-md"></div>
+<div class="bunting-triangle w-10 h-14 bg-green-500 shadow-md"></div>
+<div class="bunting-triangle w-10 h-14 bg-blue-500 shadow-md"></div>
+<div class="bunting-triangle w-10 h-14 bg-purple-500 shadow-md"></div>
+<div class="bunting-triangle w-10 h-14 bg-pink-500 shadow-md"></div>
+<div class="bunting-triangle w-10 h-14 bg-orange-500 shadow-md"></div>
+<div class="bunting-triangle w-10 h-14 bg-red-500 shadow-md"></div>
+<div class="bunting-triangle w-10 h-14 bg-yellow-400 shadow-md"></div>
+</div>
+</div>
+<div class="absolute top-20 left-10 float-fast z-10">
+<span class="material-symbols-outlined text-8xl text-pink-400 opacity-80 drop-shadow-2xl">bubble</span>
+</div>
+<div class="absolute top-40 right-12 float-delayed z-10">
+<span class="material-symbols-outlined text-7xl text-yellow-300 opacity-80 drop-shadow-2xl">redeem</span>
+</div>
+<div class="absolute bottom-24 left-24 float z-10">
+<span class="material-symbols-outlined text-8xl text-blue-400 opacity-70 drop-shadow-2xl">celebration</span>
+</div>
+<div class="absolute top-1/2 right-20 float-fast z-10">
+<span class="material-symbols-outlined text-6xl text-purple-400 opacity-80 drop-shadow-2xl">bubble</span>
+</div>
+<div class="fixed top-0 left-4 pointer-events-none z-20 dizzle-dangler">
+<svg class="opacity-80" height="300" viewBox="0 0 100 300" width="100">
+<path d="M10,0 L10,250" fill="none" stroke="#FFD700" stroke-dasharray="10,5" stroke-width="2"></path>
+<circle class="animate-pulse" cx="10" cy="260" fill="#FFD700" r="10"></circle>
+<path d="M40,0 L40,180" fill="none" stroke="#FF3399" stroke-width="2"></path>
+<rect class="animate-bounce" fill="#FF3399" height="20" rx="4" width="20" x="30" y="180"></rect>
+<path d="M70,0 L70,220" fill="none" stroke="#8A2BE2" stroke-dasharray="5,5" stroke-width="2"></path>
+<polygon fill="#8A2BE2" points="70,220 60,240 80,240"></polygon>
+</svg>
+</div>
+<div class="fixed top-0 right-4 pointer-events-none z-20 dizzle-dangler" style="animation-delay: -2s">
+<svg class="opacity-80" height="350" viewBox="0 0 100 350" width="100">
+<path d="M30,0 L30,280" fill="none" stroke="#00d4ff" stroke-width="2"></path>
+<circle class="animate-pulse" cx="30" cy="290" fill="#00d4ff" r="8"></circle>
+<path d="M60,0 L60,150" fill="none" stroke="#FFD700" stroke-dasharray="15,5" stroke-width="2"></path>
+<path d="M50,150 L70,150 L60,170 Z" fill="#FFD700"></path>
+<path d="M90,0 L90,240" fill="none" stroke="#ff1493" stroke-width="2"></path>
+<rect fill="#ff1493" height="16" rx="8" width="16" x="82" y="240"></rect>
+</svg>
+</div>
+<div class="absolute inset-0 pointer-events-none z-0">
+<svg class="w-full h-full opacity-30" preserveAspectRatio="none" viewBox="0 0 1000 1000">
+<path class="confetti-trail" d="M -100,200 C 200,100 400,600 600,300 S 800,800 1100,500" fill="none" stroke="white" stroke-dasharray="10,15" stroke-width="2"></path>
+<path class="confetti-trail" d="M -100,800 C 300,700 500,200 700,600 S 900,100 1100,400" fill="none" stroke="#FFD700" stroke-dasharray="5,20" stroke-width="1.5" style="animation-delay: -5s"></path>
+</svg>
+</div>
+</div>
+<main class="relative z-10 min-h-screen flex flex-col items-center justify-center p-8">
+<div class="text-center mb-16 animate-bounce" style="animation-duration: 3s">
+<h1 class="font-handwriting text-white text-6xl md:text-8xl drop-shadow-[0_8px_20px_rgba(0,0,0,0.6)] mb-6">
+                Happy Birthday!
+            </h1>
+<p class="font-display text-secondary tracking-[0.3em] text-2xl uppercase drop-shadow-lg flex items-center justify-center gap-4">
+<span class="material-symbols-outlined text-3xl">star</span>
+                Celebrating Our Stars
+                <span class="material-symbols-outlined text-3xl">star</span>
+</p>
+</div>
+<div class="flex flex-wrap justify-center gap-16 max-w-7xl">
+<div class="group relative flex flex-col items-center">
+<div class="absolute -inset-4 bg-gradient-to-r from-pink-500 to-yellow-500 rounded-full blur-xl opacity-0 group-hover:opacity-60 transition-opacity duration-500"></div>
+<div class="relative w-56 h-56 md:w-72 md:h-72 rounded-full p-2.5 bg-gradient-to-tr from-secondary via-white to-primary shadow-[0_20px_50px_rgba(0,0,0,0.4)] transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
+<div class="w-full h-full rounded-full overflow-hidden border-4 border-white dark:border-background-dark">
+<img alt="Birthday Employee Sarah" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSnW-NfcUs2M_dL7knVKHRdcZDXG7R96daALYCD37CmjW02Egi088aE04ShkLPBz2B1SYts8urpA7zFrztqycDHRhtLOz8KIicH_RYSPBhcNkEO_DK2PbR6bQ6BMAtrbbP_2LCwXFwQ_e2cl5vzvUgVUN0nBukrK_MPY4vISbT8VmKjEgBXBh0Fxv_6gXKaeBbnBtwT60w079ztnN-mySdGU3Y5UOdC2Tv7ZtpFTDiTJajT3cyJCJwg9u7-snJwcI85x9lfAexj3I"/>
+</div>
+</div>
+<div class="mt-8 text-center">
+<h3 class="font-display text-white text-3xl drop-shadow-lg">Sarah Johnson</h3>
+<p class="text-yellow-200 font-bold tracking-widest uppercase text-sm mt-2">Creative Director</p>
+</div>
+<div class="absolute -top-6 -right-6 bg-primary text-white w-16 h-16 rounded-full shadow-2xl flex items-center justify-center transform rotate-12 group-hover:rotate-0 transition-all duration-300">
+<span class="material-symbols-outlined text-4xl">cake</span>
+</div>
+</div>
+<div class="group relative flex flex-col items-center">
+<div class="absolute -inset-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full blur-xl opacity-0 group-hover:opacity-60 transition-opacity duration-500"></div>
+<div class="relative w-56 h-56 md:w-72 md:h-72 rounded-full p-2.5 bg-gradient-to-tr from-primary via-white to-secondary shadow-[0_20px_50px_rgba(0,0,0,0.4)] transition-all duration-500 group-hover:scale-110 group-hover:-rotate-3">
+<div class="w-full h-full rounded-full overflow-hidden border-4 border-white dark:border-background-dark">
+<img alt="Birthday Employee Marcus" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnukHsvvJRU0ah5AOp0lDwy0_MRYMx_fyV7iJCO44ZWLcMK6tubCxeDmbph0Njsnbxkg4wzrfC3lfVsN4TIgzzzoTBqeLL5Z3gupe-Ci2a663NKGXe4FiSIlzF8ATVRYzt5jWun2iNCbLenG4SspIMzQ6u46vFkRBl5McZE5LCnMSf1Y0aCPZhbm8RKj1MTf9W2ZCOa9iSjo8OFgboWbfK47b5-G7ZM4m0SE4g6xwzZOVMfmrpW2Bk2xJW8MsvVvLUkFYSL8gHLoY"/>
+</div>
+</div>
+<div class="mt-8 text-center">
+<h3 class="font-display text-white text-3xl drop-shadow-lg">Marcus Chen</h3>
+<p class="text-yellow-200 font-bold tracking-widest uppercase text-sm mt-2">Lead Developer</p>
+</div>
+<div class="absolute -top-6 -right-6 bg-accent text-white w-16 h-16 rounded-full shadow-2xl flex items-center justify-center transform rotate-12 group-hover:rotate-0 transition-all duration-300">
+<span class="material-symbols-outlined text-4xl">celebration</span>
+</div>
+</div>
+<div class="group relative flex flex-col items-center">
+<div class="absolute -inset-4 bg-gradient-to-r from-green-500 to-blue-500 rounded-full blur-xl opacity-0 group-hover:opacity-60 transition-opacity duration-500"></div>
+<div class="relative w-56 h-56 md:w-72 md:h-72 rounded-full p-2.5 bg-gradient-to-tr from-blue-400 via-white to-green-400 shadow-[0_20px_50px_rgba(0,0,0,0.4)] transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
+<div class="w-full h-full rounded-full overflow-hidden border-4 border-white dark:border-background-dark">
+<img alt="Birthday Employee Elena" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAONXZMTlwPeljbjDBpWIpWMLdZ674BMrCjxkv_eMjpQ-VntsZ-CL_-JXiz3D5308hGpKzqvIQdZP6jigQy3FVXW3mUYZ-nAspiuLEDLVvJKWrYzobhP4afdl6tLfCVOCFTaWcwAd2R1RavZWCfbLAA0CexBgce0LlP22TXcvArRzDLTuAeBfVbkC56o_j4YLE3bagJqeaAo399wYIRkC9PHooy5TgD2igC8I3NK2oXeCjikK8XTqdj9NsAjP7HXKFnUgFWVsa1OlQ"/>
+</div>
+</div>
+<div class="mt-8 text-center">
+<h3 class="font-display text-white text-3xl drop-shadow-lg">Elena Rodriguez</h3>
+<p class="text-yellow-200 font-bold tracking-widest uppercase text-sm mt-2">HR Manager</p>
+</div>
+<div class="absolute -top-6 -right-6 bg-blue-500 text-white w-16 h-16 rounded-full shadow-2xl flex items-center justify-center transform rotate-12 group-hover:rotate-0 transition-all duration-300">
+<span class="material-symbols-outlined text-4xl">auto_awesome</span>
+</div>
+</div>
+</div>
+<div class="fixed bottom-10 right-10 z-50">
+<button class="group flex items-center bg-primary hover:bg-white text-white hover:text-primary font-display py-5 px-10 rounded-full shadow-[0_15px_50px_-10px_rgba(255,51,153,0.6)] transition-all duration-300 hover:scale-110 active:scale-95 shimmer border-4 border-white" onclick="triggerConfetti()">
+<span class="mr-3 material-symbols-outlined text-4xl group-hover:animate-spin">celebration</span>
+<span class="text-xl">PARTY TIME!</span>
+</button>
+</div>
+<div class="fixed bottom-10 left-10 z-50">
+<button class="bg-white/20 hover:bg-white/40 backdrop-blur-xl p-4 rounded-full text-white transition-all shadow-2xl border-2 border-white/30" onclick="toggleDarkMode()">
+<span class="material-symbols-outlined" id="theme-icon">dark_mode</span>
+</button>
+</div>
+</main>
+<div class="fixed bottom-0 left-0 pointer-events-none z-20">
+<svg class="opacity-80" height="150" viewBox="0 0 150 150" width="150">
+<path d="M0,150 Q75,75 150,150" fill="none" stroke="#FFD700" stroke-dasharray="10,10" stroke-width="6"></path>
+<circle class="animate-pulse" cx="20" cy="130" fill="#FF3399" r="10"></circle>
+<circle cx="50" cy="110" fill="#8A2BE2" r="6"></circle>
+</svg>
+</div>
+<div class="fixed bottom-0 right-0 pointer-events-none z-20 transform scale-x-[-1]">
+<svg class="opacity-80" height="150" viewBox="0 0 150 150" width="150">
+<path d="M0,150 Q75,75 150,150" fill="none" stroke="#00d4ff" stroke-dasharray="10,10" stroke-width="6"></path>
+<circle class="animate-pulse" cx="20" cy="130" fill="#FFD700" r="10"></circle>
+</svg>
+</div>
+<script>
+        function triggerConfetti() {
+            const count = 250;
+            const defaults = {
+                origin: { y: 0.8 },
+                colors: ['#FF3399', '#FFD700', '#8A2BE2', '#3B82F6', '#10B981', '#FFFFFF']
+            };
+            function fire(particleRatio, opts) {
+                confetti({
+                    ...defaults,
+                    ...opts,
+                    particleCount: Math.floor(count * particleRatio)
+                });
+            }
+            fire(0.25, { spread: 35, startVelocity: 65 });
+            fire(0.2, { spread: 70 });
+            fire(0.35, { spread: 120, decay: 0.91, scalar: 1.1 });
+            fire(0.1, { spread: 150, startVelocity: 35, decay: 0.92, scalar: 1.4 });
+            fire(0.1, { spread: 150, startVelocity: 55 });
+        }
+        window.addEventListener('load', () => {
+            setTimeout(triggerConfetti, 800);
+        });
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.innerText = 'dark_mode';
+            } else {
+                html.classList.add('dark');
+                icon.innerText = 'light_mode';
+            }
+        }
+    </script>
+
+</body></html>
